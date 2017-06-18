@@ -5,7 +5,7 @@
 
 * [User information](https://github.com/osnotes/harbor/blob/20170617/src/common/models/user.go#L22)
 * [Project manager](https://github.com/osnotes/harbor/blob/20170617/src/ui/projectmanager/pm.go#L23) is a manager through whom we can get the detail of all projects such as the members of a project. 
-```Golang
+```golang
 type ProjectManager interface {
 	Get(projectIDOrName interface{}) (*models.Project, error)
 	IsPublic(projectIDOrName interface{}) (bool, error)
@@ -28,7 +28,7 @@ The information is stored with Golang's [context facility](https://blog.golang.o
 
 ### Security context
 [Security context](https://github.com/osnotes/harbor/blob/20170617/src/common/security/context.go) abstracts the operations related with authentication and authorization.
-```Golang
+```golang
 type Context interface {
 	IsAuthenticated() bool
 	GetUsername() string
@@ -39,5 +39,13 @@ type Context interface {
 }
 ```
 It has two implementations
-    * [RBAC Context](https://github.com/osnotes/harbor/blob/20170617/src/common/security/rbac/context.go)
-    * [Secret Context](https://github.com/osnotes/harbor/blob/20170617/src/common/security/secret/context.go)
+* [RBAC Context](https://github.com/osnotes/harbor/blob/20170617/src/common/security/rbac/context.go)
+* [Secret Context](https://github.com/osnotes/harbor/blob/20170617/src/common/security/secret/context.go)
+
+Security context just provides information, it DOES NOT make decision on whether a request is allowed or not. It is typically used by the [API package](https://github.com/osnotes/harbor/tree/20170617/src/ui/api). That means it is controllers that make the decision whether a request is valid or not.
+
+#### RBAC Context
+TBD
+
+### Secret Context
+TBD
