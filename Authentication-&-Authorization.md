@@ -47,5 +47,21 @@ Security context just provides information, it DOES NOT make decision on whether
 #### RBAC Context
 TBD
 
-### Secret Context
+#### Secret Context
 TBD
+
+### Authentication
+Authentication is made through the [Authenticator](https://github.com/osnotes/harbor/blob/20170617/src/ui/auth/authenticator.go) interface which provides 2 implementation at the moment.
+
+* [Authentication against database](https://github.com/osnotes/harbor/blob/20170617/src/ui/auth/db/db.go)
+* [Authentication against LDAP server](https://github.com/osnotes/harbor/blob/20170617/src/ui/auth/ldap/ldap.go)
+
+#### DB Authenticator
+DB Authenticator compares provided password with credential retrieved from database. 
+[Authentication Logic](https://github.com/osnotes/harbor/blob/20170617/src/common/dao/user.go#L73)
+
+#### LDAP Authenticator
+LDAP authenticator retrieve credential from LDAP server. Besides, Harbor needs to keep track of extra information about the user. Thus associated user record will be added into the database by [importing it from LDAP](https://github.com/osnotes/harbor/blob/20170617/src/ui/auth/ldap/ldap.go#L102)
+
+
+
